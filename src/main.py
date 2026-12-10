@@ -3,6 +3,20 @@ import csv
 import json
 
 
+if __package__:
+    from .analytics import (
+        align_series, calculate_base_100,
+        calculate_period_return, calculate_relative_performance,
+    )
+    from .providers.bloomberg_provider import fetch_bloomberg_prices
+else:
+    from analytics import (
+        align_series, calculate_base_100,
+        calculate_period_return, calculate_relative_performance,
+    )
+    from providers.bloomberg_provider import fetch_bloomberg_prices
+
+
 DATA_DIR = Path("data/sample")
 
 # These starter values mirror config/settings.yml.
